@@ -162,7 +162,6 @@ object KotshiUtils {
                             appendSeparator = true
                         }
                         append(')')
-                        "@$name(${annotationArguments.entries.joinToString()})"
                     }
 
                     else -> annotationArguments[method.name] ?: method.defaultValue
