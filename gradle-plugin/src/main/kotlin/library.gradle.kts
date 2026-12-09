@@ -65,6 +65,9 @@ dependencies {
 }
 
 configurations.configureEach {
+    // Dokka's generator uses its own Kotlin runtime.
+    if (name.startsWith("dokka")) return@configureEach
+
     resolutionStrategy {
         eachDependency {
             if (requested.group == "org.jetbrains.kotlin") {
