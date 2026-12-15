@@ -142,7 +142,7 @@ Examples:
   }
 
   dependencies {
-    val kotshiVersion = "4.0.1"
+    val kotshiVersion = "4.1.0"
     implementation("se.ansman.kotshi:api:$kotshiVersion")
     ksp("se.ansman.kotshi:compiler:$kotshiVersion")
   }
@@ -158,7 +158,7 @@ Examples:
   }
 
   dependencies {
-    def kotshiVersion = "4.0.1"
+    def kotshiVersion = "4.1.0"
     implementation "se.ansman.kotshi:api:$kotshiVersion"
     ksp "se.ansman.kotshi:compiler:$kotshiVersion"
   }
