@@ -11,6 +11,7 @@ kotlin {
 
 dependencies {
     api(libs.oldestSupportedMoshi)
+    implementation(libs.okio)
 }
 
 val packagesMarkdown = layout.buildDirectory.file("generated/docs/packages.md")

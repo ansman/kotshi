@@ -36,6 +36,7 @@ compileTesting-core = { module = "dev.zacsweers.kctfork:core", version.ref = "co
 compileTesting-ksp = { module = "dev.zacsweers.kctfork:ksp", version.ref = "compileTesting" }
 
 moshi-latest = { module = "com.squareup.moshi:moshi", version.ref = "moshi-latest" }
+okio = "com.squareup.okio:okio:3.18.2"
 
 findBugs = "com.google.code.findbugs:jsr305:3.0.2"
 
