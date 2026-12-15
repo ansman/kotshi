@@ -10,7 +10,7 @@ kotlin {
 }
 
 dependencies {
-    api(libs.oldestSupportedMoshi)
+    api(libs.moshi.latest)
     implementation(libs.okio)
 }
 

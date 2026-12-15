@@ -14,7 +14,7 @@ dependencies {
     implementation(libs.kotlinpoet.metadata)
     implementation(libs.kotlinpoet.ksp)
     implementation(libs.kotlin.metadata)
-    implementation(libs.oldestSupportedMoshi)
+    implementation(libs.moshi.latest)
     implementation(libs.ksp.api)
     implementation(libs.asm)
 }
