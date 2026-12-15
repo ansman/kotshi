@@ -9,6 +9,7 @@ plugins {
 }
 
 val libs = the<LibrariesForLibs>()
+val useLegacyMoshi = providers.gradleProperty("kotshi.internal.useLegacyMoshi").orNull?.toBooleanStrict() ?: false
 
 extensions.configure<JavaPluginExtension> {
     toolchain {
@@ -32,6 +33,7 @@ kotlin {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    systemProperty("usingLegacyMoshi", useLegacyMoshi)
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
     systemProperties(
         "junit.jupiter.execution.parallel.enabled" to "true",
@@ -79,4 +81,8 @@ configurations.configureEach {
 
 configurations.matching { it.name == "testCompileClasspath" || it.name == "testRuntimeClasspath" }.configureEach {
     attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
+    if (useLegacyMoshi) {
+        // Main sources in :tests use @Json(ignore), so only downgrade the test classpaths.
+        resolutionStrategy.force("${libs.moshi.latest.get().module}:${libs.versions.moshi.oldestSupported.get()}")
+    }
 }

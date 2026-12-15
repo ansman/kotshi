@@ -4,7 +4,6 @@ plugins {
 }
 
 tasks.withType<Test>().configureEach {
-    systemProperty("usingLegacyMoshi", providers.gradleProperty("kotshi.internal.useLegacyMoshi").orElse("false").get())
     maxHeapSize = "1g"
     jvmArgs(
         "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
@@ -24,12 +23,7 @@ dependencies {
     implementation(projects.compiler)
     ksp(projects.compiler)
 
-    if (providers.gradleProperty("kotshi.internal.useLegacyMoshi").orNull?.toBooleanStrict() == true) {
-        compileOnly(libs.moshi.latest)
-        testImplementation(libs.oldestSupportedMoshi)
-    } else {
-        implementation(libs.moshi.latest)
-    }
+    implementation(libs.moshi.latest)
     compileOnly(libs.findBugs)
 
     testRuntimeOnly(libs.ksp)
