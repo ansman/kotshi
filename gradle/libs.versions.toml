@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.5.0"
 auto-service = "1.1.1"
-kotlinpoet = "2.4.0"
+kotlinpoet = "2.5.0"
 compileTesting = "0.16.0"
 incap = "1.0.0"
 ksp = "2.3.15"
